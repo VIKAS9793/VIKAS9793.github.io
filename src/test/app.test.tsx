@@ -5,17 +5,19 @@ import { projects } from '../content/projects';
 import { duo, site } from '../content/site';
 
 describe('portfolio page', () => {
-  it('has one h1 and the expected landmarks', () => {
+  it('has one h1 and the expected landmarks without a games section', () => {
     render(<App />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('banner')).toBeInTheDocument();
-    expect(screen.getByRole('main')).toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveAttribute('tabindex', '-1');
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Primary' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /games/i })).toBeNull();
   });
 
-  it('renders every project as an article with a heading', () => {
+  it('renders the dynamic product count and every project as an article with PM framing', () => {
     render(<App />);
+    expect(screen.getByRole('heading', { level: 2, name: /Seven products, each from a real problem\./i })).toBeInTheDocument();
     for (const p of projects) {
       const article = screen.getByRole('article', { name: p.name });
       expect(within(article).getByText(p.status)).toBeInTheDocument();
@@ -26,7 +28,6 @@ describe('portfolio page', () => {
     const { container } = render(<App />);
     expect(container.querySelector('.marquee')).toHaveAttribute('aria-hidden', 'true');
     expect(container.querySelector('.portrait__worlds')).toHaveAttribute('aria-hidden', 'true');
-    // Two meaningful images, both described and with reserved dimensions: the hero portrait and the bio photo.
     const images = screen.getAllByRole('img');
     expect(images).toHaveLength(2);
     expect(images[0]).toHaveAccessibleName(site.heroPhotoAlt);
@@ -40,8 +41,7 @@ describe('portfolio page', () => {
   it('sets the headline as one sentence, with the AI note on the Product side of the portrait', () => {
     render(<App />);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(`${site.headlineLead} ${site.headlineEmphasis}`);
-    // The parts must add up to the full sentence used in the page description and search results.
-    expect(site.headline).toBe(`${site.headlineLead} ${site.headlineEmphasis.replace(/\.$/, '')}, with ${site.buildNote.replace(/^AI/, 'AI')}.`);
+    expect(site.headline).toBe(`${site.headlineLead} ${site.headlineEmphasis.replace(/\.$/, '')}, with ${site.buildNote}.`);
     expect(duo.right.line).toContain(site.buildNote);
     expect(screen.getByText(duo.right.line)).toBeInTheDocument();
   });
@@ -58,22 +58,29 @@ describe('portfolio page', () => {
     expect(screen.getAllByRole('link')[0]).toHaveTextContent(/skip to content/i);
   });
 
-  it('expands a project card in place, and keeps collapsed details out of reach', () => {
+  it('expands ArthSajag and VayuVatavran in place with PM case labels and keeps collapsed details inert', () => {
     render(<App />);
-    const card = screen.getByRole('article', { name: 'AndroJack MCP' });
-    const toggle = within(card).getByRole('button', { name: /show details/i });
-    expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    const panel = card.querySelector('.project__panel')!;
-    expect(panel).toHaveAttribute('inert');
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(panel).not.toHaveAttribute('inert');
-    expect(within(card).getByRole('button', { name: /hide details/i })).toBeInTheDocument();
+    for (const name of ['ArthSajag', 'VayuVatavran']) {
+      const card = screen.getByRole('article', { name });
+      const toggle = within(card).getByRole('button', { name: /show details/i });
+      expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      const panel = card.querySelector('.project__panel')!;
+      expect(panel).toHaveAttribute('inert');
+      fireEvent.click(toggle);
+      expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      expect(panel).not.toHaveAttribute('inert');
+      expect(within(card).getByRole('button', { name: /hide details/i })).toBeInTheDocument();
+      for (const label of ['Problem statement', 'Existing gaps', 'Solution', 'Product decisions', 'What exists today']) {
+        expect(within(card).getByText(label)).toBeInTheDocument();
+      }
+    }
   });
 
   it('gives every card the same collapsed structure', () => {
     render(<App />);
-    for (const card of screen.getAllByRole('article')) {
+    const articles = screen.getAllByRole('article');
+    expect(articles).toHaveLength(7);
+    for (const card of articles) {
       for (const part of ['.project__head', '.project__summary', '.project__tags', '.project__bar', '.project__panel']) {
         expect(card.querySelector(part)).not.toBeNull();
       }
@@ -96,7 +103,6 @@ describe('portfolio page', () => {
     expect(html).not.toMatch(/data-reveal="armed"/);
     expect(html).not.toMatch(/opacity:\s*0[;"]/);
     expect(html).toContain(site.headlineEmphasis);
-    // The hero is the real photograph until the page is running: the worlds are not switched on yet.
     expect(html).not.toContain('data-ready');
   });
 });

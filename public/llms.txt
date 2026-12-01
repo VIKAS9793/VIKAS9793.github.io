@@ -1,15 +1,16 @@
 # Vikas Sahani
 
-> Product builder in Mumbai, India. Uses AI-assisted development to turn business problems into working products: developer tools, Android apps and mixed reality games. Working in customer-facing wealth and banking roles since 2021.
+> Product builder in Mumbai, India. Uses AI-assisted development to turn business problems into working products: web products, Android apps and developer tools. Working in customer-facing wealth and banking roles since 2021.
 
 ## Projects
 
+- [ArthSajag](https://arthsajag.netlify.app/): web companion in English, Hindi, and Marathi that helps Indian borrowers check true loan costs, manage repayment strain, and find official complaint steps without storing personal data. Private repository.
+- [VayuVatavran](https://github.com/VIKAS9793/vayuvatavran-air-assistant): bilingual air-quality assistant for Indian households turning live pollutant data into clean-air room hours and spoken guidance. Live at vayuvatavran.netlify.app, version 1.0.0.
+- [AgentCoSign](https://github.com/VIKAS9793/AgentCoSign): open-source dual control for AI agents that propose PayPal refunds: rules decide, a person co-signs risky payouts. Sandbox demo only.
 - [AndroJack MCP](https://github.com/VIKAS9793/AndroJack-mcp): open-source MCP server that checks AI-written Android code against Google's official documentation. Version 2.1.0.
 - [Context Fabric](https://github.com/VIKAS9793/context-fabric): open-source MCP server that keeps AI assistants' project context in step with the code. Version 1.2.2.
 - [SubscribCHEK](https://subscribchek.netlify.app): Android app that shows what subscriptions cost per year. In closed testing on Google Play.
 - [AsanaPals](https://asanapals.space): offline Android wellness app with animal companions. In testing.
-- [AgentCoSign](https://github.com/VIKAS9793/AgentCoSign): open-source dual control for AI agents that refund money on PayPal: rules decide, a person co-signs risky refunds. Built for the PayPal AI Hackathon 2026, sandbox only.
-- [NorthStar Studioz](https://northstarstudioz.space): one-person studio making hands-first mixed reality games for Meta Quest. First game in development.
 
 ## Contact
 

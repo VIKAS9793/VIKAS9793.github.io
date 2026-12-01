@@ -928,12 +928,27 @@
     padding-bottom: 3.5rem;
   }
 
-  /* The second column sits lower, so the grid reads as composed, not mechanical. */
-  .moments > li:nth-child(even) {
-    margin-top: 3.5rem;
+  /* Anchor card spans both columns so 7 products form 3 balanced pairs below it. */
+  .moments > li:first-child {
+    grid-column: 1 / -1;
   }
 
-  .moments > li:nth-child(even) {
+  .moments > li:first-child .project__summary {
+    max-width: 62ch;
+  }
+
+  .moments > li:first-child .project__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.2rem;
+  }
+
+  .moments > li:first-child .project__facts-wide {
+    grid-column: 1 / -1;
+  }
+
+  /* The second column in each pair sits lower, so the grid reads as composed, not mechanical. */
+  .moments > li:nth-child(odd):not(:first-child) {
+    margin-top: 3.5rem;
     margin-bottom: -3.5rem;
   }
 }
@@ -1138,39 +1153,6 @@
 
 .arrow {
   margin-left: 0.35rem;
-}
-
-.chapter--follow {
-  padding-top: 0;
-}
-
-.games {
-  display: grid;
-  gap: 2rem;
-  padding-top: clamp(1rem, 3vw, 2rem);
-  border-top: 1px solid rgb(38 32 25 / 18%);
-}
-
-.games__card {
-  max-width: 40rem;
-}
-
-.games__head {
-  display: grid;
-  gap: 1rem;
-  max-width: 44rem;
-}
-
-.games__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 1.2rem + 3vw, 3.4rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.games__title em {
-  color: var(--accent);
 }
 
 /* =========================================================

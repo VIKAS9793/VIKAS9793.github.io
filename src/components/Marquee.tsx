@@ -1,8 +1,9 @@
 const items = [
   'AI-assisted development',
+  'Web & AI products',
   'Android apps',
   'Developer tools',
-  'Mixed reality games',
+  'Product strategy',
   'Wealth and investment services',
   'Customer discovery',
 ];

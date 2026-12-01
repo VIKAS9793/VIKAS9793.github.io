@@ -5,6 +5,43 @@ import SectionLabel from './SectionLabel';
 import Reveal from './motion/Reveal';
 import { useToday } from './useToday';
 
+function AboutSidebar() {
+  return (
+    <div className="about__side">
+      <h3 className="subhead subhead--first meta">Skills</h3>
+      <ul className="tag-list" aria-label="Skills">
+        {skills.map((skill) => (
+          <li key={skill} className="tag">
+            {skill}
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="subhead meta">Certifications</h3>
+      <ul className="creds">
+        {credentials.map((c, index) => (
+          <Reveal as="li" key={c.name} className="cred" delay={index * 0.06}>
+            <p className="cred__name">{c.name}</p>
+            <p className="cred__issuer">{c.issuer}</p>
+            <ul className="tag-list" aria-label={`${c.name} topics`}>
+              {c.topics.map((t) => (
+                <li key={t} className="tag">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
+      </ul>
+
+      <h3 className="subhead meta">Education</h3>
+      <p className="cred__name">{education.degree}</p>
+      <p className="cred__issuer">{education.period}</p>
+    </div>
+  );
+}
+
+/** Renders the About chapter with bio, finance career timeline, skills, and certifications. */
 export default function About() {
   const tenure = tenureAt(useToday());
   return (
@@ -12,7 +49,7 @@ export default function About() {
       <div className="container about">
         <div className="about__main">
           <Reveal className="chapter__head">
-            <SectionLabel number="04">About</SectionLabel>
+            <SectionLabel number="03">About</SectionLabel>
             <CubeText as="h2" id="about-title" className="chapter__title">
               Finance first, <em>then product.</em>
             </CubeText>
@@ -60,38 +97,7 @@ export default function About() {
             ))}
           </ol>
         </div>
-
-        <div className="about__side">
-          <h3 className="subhead subhead--first meta">Skills</h3>
-          <ul className="tag-list" aria-label="Skills">
-            {skills.map((skill) => (
-              <li key={skill} className="tag">
-                {skill}
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="subhead meta">Certifications</h3>
-          <ul className="creds">
-            {credentials.map((c, index) => (
-              <Reveal as="li" key={c.name} className="cred" delay={index * 0.06}>
-                <p className="cred__name">{c.name}</p>
-                <p className="cred__issuer">{c.issuer}</p>
-                <ul className="tag-list" aria-label={`${c.name} topics`}>
-                  {c.topics.map((t) => (
-                    <li key={t} className="tag">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </ul>
-
-          <h3 className="subhead meta">Education</h3>
-          <p className="cred__name">{education.degree}</p>
-          <p className="cred__issuer">{education.period}</p>
-        </div>
+        <AboutSidebar />
       </div>
     </section>
   );

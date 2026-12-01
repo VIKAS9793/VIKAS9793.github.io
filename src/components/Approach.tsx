@@ -18,7 +18,7 @@ export default function Approach() {
     <section className="chapter chapter--dark" id="approach" aria-labelledby="approach-title">
       <div className="container ritual-layout">
         <Reveal className="chapter__head">
-          <SectionLabel number="03" tone="dark">
+          <SectionLabel number="02" tone="dark">
             How I build with AI
           </SectionLabel>
           <CubeText as="h2" id="approach-title" className="chapter__title">

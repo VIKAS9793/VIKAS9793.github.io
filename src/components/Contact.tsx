@@ -14,7 +14,7 @@ export default function Contact() {
           <span className="invite__icon" aria-hidden="true">
             <Mail />
           </span>
-          <SectionLabel number="05" center>
+          <SectionLabel number="04" center>
             Contact
           </SectionLabel>
           <CubeText as="h2" id="contact-title" className="invite__title">
